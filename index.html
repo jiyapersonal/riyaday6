@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Riya — Day 2 💙</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--blue:#5aa7ff;--sky:#e8f4ff;--mint:#eafff2;--soft:#f5fbff}
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial;margin:0;line-height:1.4;color:#122;scroll-behavior:smooth;background:linear-gradient(180deg,#f8fdff 0%,#f2f9ff 100%)}
+
+    header{background:linear-gradient(135deg,var(--sky),#fff);padding:34px 18px;text-align:center}
+    header h1{color:var(--blue);font-size:2.4rem;margin:0}
+    header p{color:#566;max-width:880px;margin:8px auto 0}
+
+    .section{padding:32px 18px}
+    .card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 10px 28px rgba(17,35,68,.06);max-width:980px;margin:14px auto}
+
+    .hero{display:flex;flex-direction:column;align-items:center;gap:12px;background:linear-gradient(135deg,#f2fbff,#fff);border-radius:14px;padding:22px;position:relative}
+    .hero .main-photo{width:260px;border-radius:14px;box-shadow:0 14px 30px rgba(17,35,68,.08);border:6px solid rgba(255,255,255,0.9);transform:translateY(-8px)}
+    .hero .sub{color:#445;max-width:800px;text-align:center}
+
+    /* 7-8 photo cards (reduced) */
+    .photo-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+    .photo-card{background:linear-gradient(180deg,#fff,#f6fbff);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center}
+    .photo-card img{width:100%;height:300px;object-fit:cover;border-radius:8px}
+    .photo-card .caption{font-size:.9rem;color:#556;margin-top:8px}
+
+    .wide-gallery{display:flex;gap:12px;overflow:hidden}
+    .wide-gallery img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+
+    .slideshow{position:relative;width:100%;max-width:760px;margin:12px auto;border-radius:12px;overflow:hidden}
+    .slides{display:flex;transition:transform .3s ease}
+    .slides img{width:100%;flex-shrink:0;height:450px;object-fit:cover}
+    .slide-controls{display:flex;gap:8px;justify-content:center;margin-top:10px}
+    .small-dot{width:10px;height:10px;border-radius:50%;background:#e6f0ff}
+    .small-dot.active{background:var(--blue)}
+
+    .action-row{display:flex;gap:12px;justify-content:center;margin-top:12px}
+    .btn{background:var(--blue);color:#fff;padding:10px 16px;border-radius:12px;border:none;cursor:pointer;font-weight:600}
+    .outline{background:transparent;border:2px solid rgba(90,167,255,.12);color:var(--blue)}
+
+    footer{padding:20px;text-align:center;color:#556;background:linear-gradient(180deg,#f8fdff,#f2f9ff)}
+
+    /* subtle parallax and floating soft hearts */
+    .floating{position:fixed;z-index:30;pointer-events:none;opacity:.9}
+    .heart-soft{font-size:22px;color:var(--blue);filter:blur(.6px)}
+
+    /* butterflies but in blue tones */
+    .butterfly{position:fixed;width:44px;height:44px;background-repeat:no-repeat;background-size:contain;pointer-events:none;z-index:40;filter:drop-shadow(0 6px 10px rgba(0,0,0,.06))}
+    .butterfly::before{content:'';position:absolute;left:0;top:0;width:100%;height:100%;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><g fill="%235aa7ff"><path d="M100 100 C130 30 200 40 170 100 C140 160 100 130 100 100 z"/><path d="M100 100 C70 30 0 40 30 100 C60 160 100 130 100 100 z"/></g></svg>');background-size:contain;background-position:center;animation:flap 900ms infinite}
+    @keyframes flap{0%{transform:scaleY(1)}50%{transform:scaleY(0.86)}100%{transform:scaleY(1)}}
+
+    @media(min-width:900px){header p{font-size:1.05rem} .hero{flex-direction:row;gap:22px;padding:28px}.hero .sub{text-align:left}}
+  </style>
+</head>
+<body>
+  <div id="butter-area"></div>
+
+  <header>
+    <h1> For Riya 💙</h1>
+    <p><center>6 days to go!</center></p>
+    <p>hi!!! again Riya i love youu and i hope tujhe kal ka web acha laga hogaa.. </p>
+  </header>
+
+  <div class="section">
+    <div class="card hero">
+      <img class="main-photo" src="riya4.JPG" alt="main" />
+      <div class="sub">
+        <p style="margin:0"><strong>Hi Riya!</strong> okeyyy so ye cute cute si photos teri or hum sab ki hai btw har photo mein tu cuteee lag rhi hai or sundar bhii bhiy mere se jydaa. haaa or mujhe kehna tha ki tu bhut emotional hai toh ye baat achi bhi hai buri bhi main chahati hu tu bhut kare sb chizo mein participate kare or jo bhi tuje banna hai baneee 💙</p>
+      </div>
+
+
+      <!-- audio player for Day 2 -->
+      <div style="margin-top:14px;text-align:center">
+        <audio controls preload="none" id="dayAudio">
+          <source src="dekha-hi-nahi_gZKGiSCa.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="background:linear-gradient(135deg,#f7fbff,#f2f9ff)">
+    <div class="card">
+      <p style="color:#556">Images showing our memories together &#9829;</p>
+
+      <div class="photo-wall" id="photoWall">
+        <div class="photo-card"><img src="riya5.jpg" alt="p1"><div class="caption">Jiya Riya 💙</div></div>
+        <div class="photo-card"><img src="riya6.JPG" alt="p2"><div class="caption">Baby Riya 💙</div></div>
+        <div class="photo-card"><img src="riya7.jpg" alt="p3"><div class="caption">Beautiful Riya 💙</div></div>
+        <div class="photo-card"><img src="riya8.jpg" alt="p4"><div class="caption">Angry Riya 💙</div></div>
+        <div class="photo-card"><img src="riya9.jpg" alt="p5"><div class="caption">Smiling Riya 💙</div></div>
+        <div class="photo-card"><img src="riya10.jpg" alt="p6"><div class="caption">Priyanshu Riya 💙</div></div>
+        <div class="photo-card"><img src="riya13.jpg" alt="p7"><div class="caption">Mumma Riya 💙</div></div>
+      </div>
+    </div>
+  </div>
+
+   <div class="action-row">
+        <button class="btn" id="slideshowBtn">Play slideshow</button>
+      </div>
+
+  <div class="section" style="background:linear-gradient(135deg,#f0f8ff,#fff)">
+    <div class="card">
+      <div class="slideshow" id="slideshow">
+        <div class="slides" id="slides">
+          <img src="riya12.jpg" alt="s1">
+          <img src="riya11.jpg" alt="s2">
+          <img src="riya14.jpg" alt="s3">
+        </div>
+      </div>
+      <div class="slide-controls" id="dots"></div>
+    </div>
+  </div>
+
+  <footer>
+    Made with love 💙 — Day 2
+  </footer>
+
+  <script>
+    // slideshow logic (same as before)
+    const slides = document.getElementById('slides');
+    const images = slides.querySelectorAll('img');
+    const dots = document.getElementById('dots');
+    let index = 0;
+
+    function renderDots(){
+      images.forEach((_,i)=>{
+        const dot = document.createElement('div'); dot.className = 'small-dot';
+        if(i===0) dot.classList.add('active');
+        dot.addEventListener('click', ()=>goTo(i));
+        dots.appendChild(dot);
+      });
+    }
+    function goTo(i){ index = i; update(); }
+    function update(){
+      slides.style.transform = `translateX(-${index * 100}%)`;
+      Array.from(dots.children).forEach((d,idx)=> d.classList.toggle('active', idx===index));
+    }
+    function next(){ index = (index + 1) % images.length; update(); }
+    renderDots();
+    let slideTimer = null;
+    document.getElementById('slideshowBtn').addEventListener('click', ()=>{
+      if(slideTimer){ clearInterval(slideTimer); slideTimer = null; document.getElementById('slideshowBtn').textContent = 'Play slideshow'; }
+      else { slideTimer = setInterval(next, 3000); document.getElementById('slideshowBtn').textContent = 'Stop slideshow'; }
+    });
+
+    // auto-scroll the photo wall (feature: live scroll)
+    const wall = document.getElementById('photoWall');
+    let autoScrollTimer = null;
+    document.getElementById('autoScrollBtn').addEventListener('click', ()=>{
+      if(autoScrollTimer){ clearInterval(autoScrollTimer); autoScrollTimer = null; document.getElementById('autoScrollBtn').textContent = 'Auto-scroll wall'; }
+      else { autoScrollTimer = setInterval(()=>{ wall.scrollBy({left:150,behavior:'smooth'}); if(wall.scrollLeft + wall.clientWidth >= wall.scrollWidth) wall.scrollTo({left:0,behavior:'smooth'}); }, 1200); document.getElementById('autoScrollBtn').textContent = 'Stop auto-scroll'; }
+    });
+
+    // butterflies (blue) spawner
+    function spawnButterfly(){
+      const b = document.createElement('div'); b.className = 'butterfly';
+      const startX = Math.random()*window.innerWidth; const startY = window.innerHeight + 40;
+      b.style.left = startX + 'px'; b.style.top = startY + 'px';
+      document.getElementById('butter-area').appendChild(b);
+      const endX = startX + (Math.random()-0.5)*600; const endY = -180 - Math.random()*200; const duration = 6000 + Math.random()*7000;
+      const kf = [
+        { transform: 'translate(0,0) rotate(0deg)', opacity:0, offset:0 },
+        { transform: `translate(${(endX-startX)/2}px,${(endY-startY)/2}px) rotate(${(Math.random()-0.5)*60}deg)`, opacity:1, offset:0.45 },
+        { transform: `translate(${endX-startX}px,${endY-startY}px) rotate(${(Math.random()-0.5)*90}deg)`, opacity:0, offset:1 }
+      ];
+      const anim = b.animate(kf,{duration:duration,easing:'cubic-bezier(.2,.9,.2,1)'});
+      anim.onfinish = ()=> b.remove();
+    }
+    setInterval(spawnButterfly,1400);
+
+    // accessibility: ensure alt text exists
+    document.querySelectorAll('img').forEach((img,i)=>{ if(!img.alt) img.alt = 'Riya photo '+(i+1); });
+  </script>
+</body>
+</html>
